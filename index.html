@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VAAYURON Advanced Systems — Coming Soon</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:      #ffffff;
+      --border2: #c8d0da;
+      --text:    #111827;
+      --muted:   #4b5a6a;
+      --dim:     #9aa5b1;
+      --accent:  #0062cc;
+      --accent2: #004fa3;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Barlow Condensed', sans-serif;
+      overflow: hidden;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(#cbd5e0 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+    }
+
+    .top-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent), #3399ff);
+      z-index: 10;
+    }
+
+    .corner { position: fixed; width: 32px; height: 32px; z-index: 2; }
+    .corner.tl { top: 18px; left: 18px; border-top: 1.5px solid var(--border2); border-left: 1.5px solid var(--border2); }
+    .corner.tr { top: 18px; right: 18px; border-top: 1.5px solid var(--border2); border-right: 1.5px solid var(--border2); }
+    .corner.bl { bottom: 18px; left: 18px; border-bottom: 1.5px solid var(--border2); border-left: 1.5px solid var(--border2); }
+    .corner.br { bottom: 18px; right: 18px; border-bottom: 1.5px solid var(--border2); border-right: 1.5px solid var(--border2); }
+
+    .page {
+      position: relative;
+      z-index: 3;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px 100px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 48px;
+      animation: fadeUp 0.7s ease both;
+    }
+    .logo-mark {
+      width: 34px; height: 34px;
+      border: 2px solid var(--accent);
+      transform: rotate(45deg);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-mark::after {
+      content: ''; width: 12px; height: 12px;
+      background: var(--accent);
+    }
+    .logo-text {
+      font-size: 26px; font-weight: 700;
+      letter-spacing: 6px; text-transform: uppercase;
+      color: var(--text);
+    }
+    .logo-text em { color: var(--accent); font-style: normal; }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 36px;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    .badge-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: blink 2.4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.15; }
+    }
+    .badge-text {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px; letter-spacing: 3px;
+      color: var(--muted); text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(80px, 14vw, 148px);
+      line-height: 0.88; letter-spacing: 5px;
+      color: var(--text);
+      margin-bottom: 14px;
+      animation: fadeUp 0.7s 0.18s ease both;
+    }
+    h1 span { color: var(--accent); }
+
+    .sub {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(22px, 4vw, 40px);
+      letter-spacing: 6px; color: var(--dim);
+      margin-bottom: 44px;
+      animation: fadeUp 0.7s 0.26s ease both;
+    }
+
+    .divider {
+      width: 56px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 0 auto 40px;
+      animation: fadeUp 0.7s 0.32s ease both;
+    }
+
+    /* ── Message — 4 separate lines ── */
+    .message {
+      max-width: 620px;
+      font-size: clamp(15px, 2vw, 18px);
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1;
+      margin-bottom: 52px;
+      animation: fadeUp 0.7s 0.38s ease both;
+    }
+    .message span {
+      display: block;
+      padding: 10px 0;
+    }
+    .message .dot {
+      color: var(--accent);
+      font-size: 22px;
+      padding: 6px 0;
+    }
+
+    .contact-block {
+      animation: fadeUp 0.7s 0.44s ease both;
+    }
+    .contact-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px; letter-spacing: 3px;
+      color: var(--dim); text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .info-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .info-diamond {
+      width: 8px; height: 8px;
+      border: 2px solid var(--accent);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+    .info-plain {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #000000;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .info-plain:hover { color: var(--accent); }
+
+    .footer-line {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      padding: 16px 24px;
+      border-top: 1px solid #dde2e8;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(8px);
+      z-index: 5;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.6s ease both;
+    }
+    .footer-contact {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-diamond {
+      width: 6px; height: 6px;
+      border: 1.5px solid var(--accent);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+    .footer-contact-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #000000;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-contact-text:hover { color: var(--accent); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      html, body { overflow: auto; }
+      .corner { width: 22px; height: 22px; }
+      .logo { margin-bottom: 36px; }
+      .info-plain { font-size: 16px; }
+      .footer-line { gap: 16px; padding: 12px 16px; }
+      .footer-contact-text { font-size: 13px; }
+      .page { padding-bottom: 120px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="corner tl" aria-hidden="true"></div>
+  <div class="corner tr" aria-hidden="true"></div>
+  <div class="corner bl" aria-hidden="true"></div>
+  <div class="corner br" aria-hidden="true"></div>
+
+  <main class="page" role="main">
+
+    <div class="logo" aria-label="VAAYURON Advanced Systems">
+      <div class="logo-mark" aria-hidden="true"></div>
+      <div class="logo-text">VAAY<em>U</em>RON</div>
+    </div>
+
+    <div class="status-line" role="status" aria-live="polite">
+      <div class="badge-dot" aria-hidden="true"></div>
+      <span class="badge-text">Website Under Development</span>
+    </div>
+
+    <h1>COMING<br /><span>SOON</span></h1>
+    <p class="sub">Something great is on its way</p>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <!-- 4 separate visible lines -->
+    <p class="message">
+      <span>Our website is currently under development.</span>
+      <span>We are working to bring you an enhanced digital experience</span>
+      <span>showcasing our innovations, products, and services.</span>
+      <span class="dot">&bull;</span>
+    </p>
+
+    <div class="contact-block">
+      <p class="contact-label">For business inquiries, partnerships, or support</p>
+      <div class="contact-items">
+
+        <div class="info-item">
+          <div class="info-diamond" aria-hidden="true"></div>
+          <a class="info-plain" href="mailto:info@vayuronadvancedsystems.com">
+            info@vayuronadvancedsystems.com
+          </a>
+        </div>
+
+        <div class="info-item">
+          <div class="info-diamond" aria-hidden="true"></div>
+          <a class="info-plain" href="tel:+910755458244">
+            +91 07554582442
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <div class="footer-line">
+    <div class="footer-contact">
+      <div class="footer-diamond" aria-hidden="true"></div>
+      <a class="footer-contact-text" href="mailto:info@vayuronadvancedsystems.com">
+        info@vayuronadvancedsystems.com
+      </a>
+    </div>
+    <div class="footer-contact">
+      <div class="footer-diamond" aria-hidden="true"></div>
+      <a class="footer-contact-text" href="tel:+910755458244">
+        +91 07554582442
+      </a>
+    </div>
+  </div>
+
+</body>
+</html>
